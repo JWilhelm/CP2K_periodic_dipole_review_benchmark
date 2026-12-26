@@ -1,0 +1,50 @@
+&GLOBAL
+  PROJECT oh_ZERO_out_T
+  RUN_TYPE MD
+  PRINT_LEVEL LOW
+&END GLOBAL
+&MOTION
+  &MD
+    ENSEMBLE NVE
+    STEPS 0
+    TIMESTEP 0.5
+    TEMPERATURE 300
+  &END MD
+&END MOTION
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    CHARGE -1
+    &PRINT
+      &MOMENTS ON
+        PERIODIC T
+        REFERENCE ZERO
+        FILENAME __STD_OUT__
+      &END MOMENTS
+    &END PRINT
+    &QS
+      METHOD xTB
+      &XTB
+        DO_EWALD T
+      &END XTB
+    &END QS
+    &SCF
+      EPS_SCF 1.E-8
+      MAX_SCF 200
+      SCF_GUESS MOPAC
+    &END SCF
+  &END DFT
+  &SUBSYS
+    &CELL
+      ABC 8.0 8.0 8.0
+    &END CELL
+    &COORD
+O 3.05 0.0 0.0
+H 4.02 0.0 0.0
+    &END COORD
+    &VELOCITY
+      0.0 0.0 0.0
+      0.0 0.0 0.0
+    &END VELOCITY
+  &END SUBSYS
+&END FORCE_EVAL
